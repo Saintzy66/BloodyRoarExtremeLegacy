@@ -1,55 +1,16 @@
-# Bloody Roar Extreme - XBE Recomp
+# Bloody Roar Extreme Legacy
 
-[![AI Assisted](https://img.shields.io/badge/Assisted_by-Google_Gemini-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://deepmind.google/technologies/gemini/)
-[![Platform](https://img.shields.io/badge/Platform-Windows_x64-0078D6?style=for-the-badge&logo=windows)](https://github.com/bromurok/BloodyRoarExtremeRecomp)
-[![Backend](https://img.shields.io/badge/Backend-Vulkan-red?style=for-the-badge&logo=vulkan)](https://www.vulkan.org/)
+**USA (NTSC-U) only.** This Legacy release requires the US Xbox version of Bloody Roar Extreme. European (PAL) and Japanese (NTSC-J) copies are incompatible with this executable.
 
-An unofficial native PC port of the original Xbox version of **Bloody Roar Extreme** (*Bloody Roar: Primal Fury*), with enhanced graphics options, Vulkan backend, high-resolution rendering, and controller support.
-
-This port was created using the [Xbox XBE Recomp](https://github.com/TGP482/XboxXBE-Recomp) toolchain.
-
-> [!TIP]
-> **Why Native PC Recompilation?**
-> Currently, this native port is one of the **only ways to play *Bloody Roar Extreme* with complete stability and peak performance on modern PCs**. Traditional emulation suffers from poor performance due to original game engine quirks. By recompiling the game natively for Windows x64 with Vulkan, it completely bypasses emulation overhead—delivering a rock-solid 60 FPS, ultra-low input latency, and pristine high-resolution rendering.
-
-> [!NOTE]
-> This project does not contain any copyrighted game assets or proprietary code. You must provide the files or disc image from your own legally acquired copy of the game to install or build.
-
-> [!IMPORTANT]
-> **In-Game Configuration Menu (F1):**  
-> Press **F1** at any time during gameplay to open the in-game Configuration Menu to adjust your Display Mode (Fullscreen / Borderless / Windowed), Resolution, and Render Scale multiplier.
-
----
-
-## Supported Game Regions & ISO Requirements
-
-To install or compile this port, you must provide your own copy from a legally owned Xbox disc. All three regional releases are fully supported:
-
-| Region | Executable | Supported Formats | `default.xbe` SHA-1 | Notes |
-| :--- | :--- | :--- | :--- | :--- |
-| **USA (NTSC-U)** | `BloodyRoarExtreme.exe` | `.iso`, `.xiso`, or extracted folder | `e58541178170e32ba71babce2c9ccf905bdb4db4` | English |
-| **Europe (PAL)** | `BloodyRoarExtreme_EUR.exe` | `.iso`, `.xiso`, or extracted folder | `60380ebc7bc976aefd7e75d72609a02fae74a507` | Multi-5 languages (English, Spanish, French, German, Italian) |
-| **Japan (NTSC-J)** | `BloodyRoarExtreme_JPN.exe` | `.iso`, `.xiso`, or extracted folder | `85d897dc5ae88f8914eda42d31be81b6386045fa` | Japanese |
-
-> [!TIP]
-> **Language Selection (European version):**  
-> In `settings.toml` (located next to the executable), you can set your preferred language:
-> ```toml
-> language = "spanish"  # Options: "spanish", "english", "french", "german", "italian" (or numbers 1 to 6)
-> ```
-
----
+This fork of [Bloody Roar Extreme Recomp](https://github.com/bromurok/BloodyRoarExtremeRecomp) targets x86-64-v2 and was tested on an Intel Xeon E3-1230 v2 without BMI1 or AVX2.
 
 ## Installation
 
-1. Download the latest release from the [Releases](https://github.com/bromurok/BloodyRoarExtremeRecomp/releases) page.
-2. Extract the archive into a folder of your choice.
-3. Place your game files in the `assets` folder. You can use:
-   - The game's disc image (`.iso`, supporting both XISO and 1:1 Redump disc images).
-   - Or the extracted game files containing `default.xbe`.
-4. Run the executable corresponding to your game region (`BloodyRoarExtreme.exe`, `BloodyRoarExtreme_EUR.exe`, or `BloodyRoarExtreme_JPN.exe`).
+1. Download the USA ZIP from [Legacy Releases](https://github.com/Saintzy66/BloodyRoarExtremeLegacy/releases) and extract it to a new folder.
+2. Put your own US Xbox disc image or extracted files in `assets`. For extracted files, check that `assets/default.xbe` exists.
+3. Keep `dxcompiler.dll` and `dxil.dll` beside `BloodyRoarExtreme_Legacy.exe`, then launch that executable.
 
----
+Game files are not included. To verify the region, compare the SHA-1 of `default.xbe` with `e58541178170e32ba71babce2c9ccf905bdb4db4`.
 
 ## Features
 
@@ -104,11 +65,13 @@ To install or compile this port, you must provide your own copy from a legally o
 
 ## Building from Source
 
+See [Legacy build instructions](LEGACY.md) for the tested Clang and MinGW configuration. The steps below cover the standard build.
+
 ### 1. Clone the Repository
 Clone this repository with Git:
 ```cmd
-git clone https://github.com/bromurok/BloodyRoarExtremeRecomp.git
-cd BloodyRoarExtremeRecomp
+git clone https://github.com/Saintzy66/BloodyRoarExtremeLegacy.git
+cd BloodyRoarExtremeLegacy
 ```
 
 ### 2. Add Required Game Files

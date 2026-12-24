@@ -1,3 +1,4 @@
+#include <cstring>
 #include "app/app.h"
 #include "config_menu.h"
 #include "core/input.h"
